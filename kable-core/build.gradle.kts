@@ -40,19 +40,14 @@ kotlin {
         }
     }
 
-    // Build fails on Linux ARM64 host (when building Rust bindings for JAR distribution), so we
-    // explicitly only include Native targets when running on MacOS.
-    // https://youtrack.jetbrains.com/issue/KT-36871
-    // https://youtrack.jetbrains.com/issue/KT-42445
-    if (isRunningOnMacOs()) {
-        iosArm64()
-        iosSimulatorArm64()
-        iosX64()
-        macosArm64()
-        watchosArm64()
-        watchosDeviceArm64()
-        watchosSimulatorArm64()
-    }
+    // Apple targets on every host: CoreApp, which includes this build, has them on Linux CI too.
+    iosArm64()
+    iosSimulatorArm64()
+    iosX64()
+    macosArm64()
+    watchosArm64()
+    watchosDeviceArm64()
+    watchosSimulatorArm64()
 
     js().browser()
     jvm()
